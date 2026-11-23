@@ -4,10 +4,10 @@
 let
   iosevka-charon = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "iosevka-charon";
-    version = "v34.802"; # iosevka-charon
+    version = "pre-7163e84c4bb742b482e1f9f4da8b7ee28b0c64ad"; # iosevka-charon
     src = pkgs.fetchurl {
       url = "https://github.com/jul-sh/iosevka-charon/releases/download/${version}/iosevka-charon.zip";
-      sha256 = "a453733116aad7313576bb02486cc470e2497902d435b905cd8796a99f4baaa7"; # iosevka-charon
+      sha256 = "5328cf5132d7a7d1e8f60a42c878001d25a4e346cd1affff9382cbc87e0d2a46"; # iosevka-charon
     };
     nativeBuildInputs = [ pkgs.unzip ];
     sourceRoot = ".";
@@ -38,10 +38,10 @@ let
 
   kerberos = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "kerberos";
-    version = "v1.2.4"; # kerberos
+    version = "v1.4.12"; # kerberos
     src = pkgs.fetchurl {
       url = "https://github.com/jul-sh/Kerberos/releases/download/${version}/Kerberos-${lib.removePrefix "v" version}.zip";
-      sha256 = "89674dcc8cc5c80d941e3ee849f8273ee577a653e3079bba10d92f253e2927c3"; # kerberos
+      sha256 = "15b25d87a115e0654c528e3e8fcd8b36d6ddff75dc89fc7295eeddeceaf7fc76"; # kerberos
     };
     nativeBuildInputs = [ pkgs.unzip ];
     sourceRoot = ".";
