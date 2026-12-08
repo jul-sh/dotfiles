@@ -65,7 +65,6 @@ in
 
   # --- 1. Packages ---
   home.packages = with pkgs; [
-    coreutils
     starship
     inputs.nixpkgs-atuin.legacyPackages.${pkgs.system}.atuin
     uv
@@ -80,6 +79,9 @@ in
     iosevka-charon
     recursive-charon
   ]
+  # Only install Nix coreutils on macOS; on gLinux it shadows /usr/bin/id
+  # without libnss_cache support, breaking corp LDAP lookups and CRD pre-session.
+  ++ lib.optional pkgs.stdenv.isDarwin pkgs.coreutils
   ++ lib.optional (keytapPackage != null) keytapPackage
   ++ lib.optional pkgs.stdenv.isLinux kerberos;
 
