@@ -38,10 +38,10 @@ let
 
   kerberos = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "kerberos";
-    version = "v1.5.0"; # kerberos
+    version = "v1.6.2"; # kerberos
     src = pkgs.fetchurl {
       url = "https://github.com/jul-sh/Kerberos/releases/download/${version}/Kerberos-${lib.removePrefix "v" version}.zip";
-      sha256 = "347d7ed7984f7a43b4048aacf50584683f530049dffc081865dbf1ea5a6abd55"; # kerberos
+      sha256 = "bd5e9abdb8c8ab286b550182d2115c829eb56a3898447504212f2dfd75b12d94"; # kerberos
     };
     nativeBuildInputs = [ pkgs.unzip ];
     sourceRoot = ".";
